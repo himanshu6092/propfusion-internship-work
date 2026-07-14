@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamCast — Professional Desktop Capture</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="app-container">
+        <aside class="sidebar">
+            <header class="brand">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-circle-notch logo-spinner"></i>
+                </div>
+                <h1>StreamCast</h1>
+            </header>
+            
+            <section class="glass-card settings-card">
+                <h2><i class="fa-solid fa-sliders"></i> Configuration</h2>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <label for="mic-toggle">Record Microphone</label>
+                        <span>Capture local voice stream</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="mic-toggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <label for="system-audio-toggle">Record System Audio</label>
+                        <span>Include shared desktop sound</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="system-audio-toggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                
+                <!-- Collapsible VU Drawer -->
+                <div class="vu-drawer collapsed" id="vu-drawer">
+                    <div class="vu-meter-container">
+                        <div class="vu-header">
+                            <span><i class="fa-solid fa-volume-high"></i> Input Level</span>
+                            <span id="vu-db-val">-60 dB</span>
+                        </div>
+                        <div class="vu-meter">
+                            <div class="vu-leds" id="vu-leds">
+                                <div class="led" data-index="0"></div>
+                                <div class="led" data-index="1"></div>
+                                <div class="led" data-index="2"></div>
+                                <div class="led" data-index="3"></div>
+                                <div class="led" data-index="4"></div>
+                                <div class="led" data-index="5"></div>
+                                <div class="led" data-index="6"></div>
+                                <div class="led" data-index="7"></div>
+                                <div class="led" data-index="8"></div>
+                                <div class="led" data-index="9"></div>
+                                <div class="led" data-index="10"></div>
+                                <div class="led danger" data-index="11"></div>
+                            </div>
+                            <div class="vu-labels">
+                                <span>-60</span>
+                                <span>-30</span>
+                                <span>-15</span>
+                                <span>-5</span>
+                                <span>0dB</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <label for="grid-toggle">Camera Grid</label>
+                        <span>Display viewfinder guides</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="grid-toggle">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-info">
+                        <label for="sound-toggle">Sound Effects</label>
+                        <span>Audio cues on capture events</span>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="sound-toggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </section>
+            
+            <section class="glass-card status-card">
+                <h2><i class="fa-solid fa-chart-simple"></i> Session Status</h2>
+                <div class="status-row">
+                    <span class="label">State</span>
+                    <span id="status-pill" class="status-pill idle">Idle</span>
+                </div>
+                <div class="status-row">
+                    <span class="label">Elapsed</span>
+                    <span id="timer" class="timer-display">00:00:00</span>
+                </div>
+            </section>
+
+            <section class="glass-card metadata-card hidden" id="metadata-card">
+                <h2><i class="fa-solid fa-circle-info"></i> Stream Details</h2>
+                <div class="metadata-grid">
+                    <div class="meta-item">
+                        <span class="meta-label">Resolution</span>
+                        <span class="meta-val" id="meta-res">—</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Format</span>
+                        <span class="meta-val" id="meta-format">—</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Size</span>
+                        <span class="meta-val" id="meta-size">0.00 MB</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Tracks</span>
+                        <span class="meta-val" id="meta-tracks">—</span>
+                    </div>
+                </div>
+            </section>
+        </aside>
+        
+        <main class="main-content">
+            <div class="glass-card display-card">
+                <div class="display-header">
+                    <h3><i class="fa-solid fa-video"></i> Recording Monitor</h3>
+                    <div class="recording-indicator" id="rec-indicator">
+                        <span class="red-dot"></span>
+                        <span class="indicator-text">LIVE</span>
+                    </div>
+                </div>
+                
+                <div class="preview-viewport">
+                    <!-- Rule of Thirds Grid Overlay -->
+                    <div class="camera-grid hidden" id="camera-grid">
+                        <div class="grid-line vertical vertical-1"></div>
+                        <div class="grid-line vertical vertical-2"></div>
+                        <div class="grid-line horizontal horizontal-1"></div>
+                        <div class="grid-line horizontal horizontal-2"></div>
+                    </div>
+
+                    <div class="viewport-overlay" id="viewport-overlay">
+                        <div class="start-prompt">
+                            <i class="fa-solid fa-circle-notch start-prompt-icon"></i>
+                            <h3 id="overlay-title">Ready for capture</h3>
+                            <p id="overlay-text">Click "Start Recording" or press <kbd>R</kbd> to begin desktop recording.</p>
+                        </div>
+                    </div>
+                    <video id="preview-video" playsinline autoplay muted></video>
+                    <video id="playback-video" controls playsinline class="hidden"></video>
+                </div>
+                
+                <div class="controls-panel">
+                    <div class="primary-controls">
+                        <button id="btn-start" class="btn btn-primary btn-lg">
+                            <i class="fa-solid fa-play"></i> Start Recording
+                        </button>
+                        
+                        <div class="recording-state-controls hidden" id="rec-state-controls">
+                            <button id="btn-pause" class="btn btn-warning">
+                                <i class="fa-solid fa-pause"></i> Pause
+                            </button>
+                            <button id="btn-resume" class="btn btn-success hidden">
+                                <i class="fa-solid fa-play"></i> Resume
+                            </button>
+                            <button id="btn-stop" class="btn btn-danger">
+                                <i class="fa-solid fa-square"></i> Stop
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="export-controls hidden" id="export-controls">
+                        <div class="filename-input-container">
+                            <input type="text" id="filename-input" placeholder="recording_name" autocomplete="off" spellcheck="false">
+                            <span class="extension-label">.webm</span>
+                        </div>
+                        <button id="btn-download" class="btn btn-emerald">
+                            <i class="fa-solid fa-download"></i> Save Recording
+                        </button>
+                        <button id="btn-reset" class="btn btn-secondary">
+                            <i class="fa-solid fa-rotate-right"></i> Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="app-footer">
+        <div class="shortcut-item">
+            <kbd id="key-r">R</kbd> <span>Start Recording</span>
+        </div>
+        <div class="shortcut-item">
+            <kbd id="key-space">Space</kbd> <span>Pause / Resume</span>
+        </div>
+        <div class="shortcut-item">
+            <kbd id="key-esc">Esc</kbd> <span>Stop Recording</span>
+        </div>
+    </footer>
+    
+    <script src="app.js"></script>
+</body>
+</html>
